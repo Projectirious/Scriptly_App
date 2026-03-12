@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Final Registration | Women Wellbeing App</title>
+  <link rel="stylesheet" href="{% static 'css/style_1.css' %}" />
+</head>
+<body>
+  <div class="container">
+    <h1>🌸 Create Your Account</h1>
+    <p>Begin your journey to wellbeing and empowerment.</p>
+
+    <!-- Django form integration -->
+    <form method="POST" action="{% url 'register' %}">
+      {% csrf_token %}
+
+      <!-- If using Django's form system -->
+      {% if form %}
+        {{ form.as_p }}
+      {% else %}
+      <!-- If you're handling manually -->
+      <label for="name">Full Name</label>
+      <input type="text" name="name" id="name" required />
+
+      <label for="email">Email Address</label>
+      <input type="email" name="email" id="email" required />
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" name="phone" id="phone" required />
+
+      <label for="password">Create Password</label>
+      <input type="password" name="password" id="password" required />
+
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" name="confirm_password" id="confirmPassword" required />
+
+      <fieldset>
+        <legend>Your Focus Areas (Optional)</legend>
+        <label><input type="checkbox" name="focus" value="mental"> Mental Health</label>
+        <label><input type="checkbox" name="focus" value="fitness"> Fitness & Movement</label>
+        <label><input type="checkbox" name="focus" value="nutrition"> Nutrition & Wellness</label>
+        <label><input type="checkbox" name="focus" value="reproductive"> Reproductive Health</label>
+        <label><input type="checkbox" name="focus" value="career"> Career & Life Goals</label>
+        <label><input type="checkbox" name="focus" value="selfcare"> Self-Care & Mindfulness</label>
+      </fieldset>
+
+      <label for="location">Location (Optional)</label>
+      <input type="text" name="location" id="location" placeholder="City, Country" />
+
+      <label>
+        <input type="checkbox" name="terms" id="terms" required />
+        I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+      </label>
+      {% endif %}
+
+      <button type="submit">Complete Registration</button>
+      <p class="signin">Already have an account? <a href="{% url 'login' %}">Sign In</a></p>
+    </form>
+
+    {% if messages %}
+      {% for message in messages %}
+        <p class="message">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+  </div>
+ <body style="background: url('{% static 'H1.jpg' %}') no-repeat center center fixed; 
+             background-size: cover;">
+
+  <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

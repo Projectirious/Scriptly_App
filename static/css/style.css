@@ -1,0 +1,139 @@
+/* ---------- BODY & BACKGROUND ---------- */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background:
+    linear-gradient(rgba(20,30,50,0.0), rgba(0,0,0,0.0)),
+    url("../images/pro.jpeg") no-repeat center center fixed;
+  background-size: cover;
+  overflow: hidden;
+}
+
+/* ---------- LOGIN FORM BOX ---------- */
+.login-form {
+  background: rgba(30,40,55,0.85);
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.7);
+  width: 350px;
+  color: #e0e9ff;
+  z-index: 10;
+}
+
+.login-form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-form input {
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.login-form button {
+  padding: 10px;
+  color: #fff;
+  background: #007bff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s ease;
+}
+
+.login-form button:hover {
+  background: #0056b3;
+}
+
+.login-form p {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.login-form a {
+  color: #cacad9;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.login-form a:hover {
+  color: #000000;
+  text-decoration: underline;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  position: fixed;
+  top: 10px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: 0 20px;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between; /* Left (links) and Right (search bar) */
+  align-items: center;
+  background: none;
+  user-select: none;
+}
+
+.navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.navbar ul li a {
+  color: #000;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.navbar ul li a:hover {
+  color: #454545;
+}
+
+/* ---------- SEARCH FORM ---------- */
+/*.search-form {
+  display: flex;
+  align-items: center;
+  width: 220px;
+  border: 2px solid black;
+  border-radius: 24px;
+  padding: 4px 10px;
+  gap: 6px;
+  background: white; /* helps visibility on dark bg */
+/*}
+
+.search-form input[type="text"] {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: black;
+  font-size: 16px;
+  padding: 8px 10px;
+}
+
+.search-form input[type="text"]::placeholder {
+  color: black;  
+}*/

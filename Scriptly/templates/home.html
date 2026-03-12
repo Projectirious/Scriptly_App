@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mood Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body>
+  <div class="dashboard">
+
+    <header>
+      <h1 class="beautiful-header">
+        Hello beautiful, {{ user.username }} <span class="heart">&#10084;&#65039;</span>
+      </h1>
+      <!-- Logout Button -->
+      <form method="post" action="{% url 'logout' %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="logout-btn">Logout</button>
+      </form>
+    </header>
+
+    <!-- Thought of the Day Row -->
+    <section class="thought-of-day">
+      <div class="thought-text">
+        One Step at a time....
+      </div>
+    </section>
+
+    <!-- Action Buttons Row -->
+    <section class="dashboard-actions">
+      <button onclick="location.href='{% url 'journal' %}'">Journal Entry</button>
+      <button onclick="location.href='{% url 'weekly_reports' %}'">Weekly Report</button>
+      <button onclick="location.href='{% url 'resources' %}'">Resources</button>
+      <button onclick="location.href='{% url 'analyzer' %}'">AI Analyzer</button>
+    </section>
+
+    <!-- Divider Line -->
+    <hr class="dashboard-divider">
+
+    <!-- Mood Log Row -->
+    <section class="mood-log">
+      <h2>Daily Mood Log</h2>
+      <div id="moodTimeline"></div>
+    </section>
+
+    <!-- Pattern/Trends Row -->
+    <section class="patterns">
+      <h2>Emotional Patterns & Trends</h2>
+      <canvas id="trendChart" width="400" height="150"></canvas>
+    </section>
+    
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    window.moodsData = {{ moods_data|safe }};
+    window.moodScores = {{ mood_scores|safe }};
+  </script>
+  <script src="{% static 'js/dashboard.js' %}"></script>
+
+  <div class="bg-overlay"></div>
+</body>
+</html>

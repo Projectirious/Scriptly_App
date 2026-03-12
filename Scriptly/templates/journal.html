@@ -1,0 +1,113 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Journal - Emotion Tracker</title>
+
+<link rel="stylesheet" href="{% static 'css/journal.css' %}">
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>Emotion of the Day</h2>
+
+        <div id="emotionList">
+
+            {% if emotions %}
+
+                <div class="emotion">
+                    Mood: {{ emotions.Mood }}
+                </div>
+
+                <div class="emotion">
+                    Score: {{ emotions.Score }}
+                </div>
+
+            {% else %}
+
+                <div class="emotion">
+                    No emotions analyzed yet.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- Journal Section -->
+    <div class="content-area">
+
+        <div class="header">
+            <h1>JOURNAL</h1>
+        </div>
+
+        <form method="post" action="{% url 'submit_journal' %}">
+
+            {% csrf_token %}
+
+            <textarea
+            id="journalInput"
+            name="journalInput"
+            placeholder="Write your thoughts here..."
+            ></textarea>
+
+            <button type="submit" class="submit-btn">
+                Submit
+            </button>
+
+        </form>
+
+
+        <!-- AI Result -->
+
+        {% if emotions %}
+
+        <div class="analysis-result">
+
+            <h3>AI Mood Analysis</h3>
+
+            <p><b>Mood:</b> {{ emotions.Mood }}</p>
+
+            <p><b>Score:</b> {{ emotions.Score }}</p>
+
+            <p><b>Suggestion:</b> {{ suggestion }}</p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- Emergency Alert -->
+
+        {% if emergency %}
+
+        <div class="emergency-alert">
+
+            ⚠ Severe emotional distress detected.  
+            Please contact a trusted person.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<script src="{% static 'js/journal.js' %}"></script>
+
+</body>
+</html>

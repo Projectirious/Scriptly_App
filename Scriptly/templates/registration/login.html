@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body style="background: url('{% static 'images/pro.jpeg' %}') no-repeat center center/cover;">
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <ul>
+      <li><a href="{% url 'home' %}">Home</a></li>
+      {% comment %}<li><a href="{% url 'about' %}">About</a></li> {% endcomment %}
+      {% comment %} <li><a href="{% url 'services' %}">Services</a></li> {% endcomment %}
+      {% comment %} <li><a href="{% url 'contact' %}">Contact</a></li> {% endcomment %}
+    </ul>
+  </div>
+
+  <!-- Login Form -->
+  <div class="login-form">
+    <h2>Login</h2>
+    <form method="POST" action="{% url 'login' %}">
+      {% csrf_token %}
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+      <p>Forgot your password? <a href="{% url 'password_reset' %}">Click here</a></p>
+      <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+    </form>
+  </div>
+
+</body>
+</html>
+
+
+
